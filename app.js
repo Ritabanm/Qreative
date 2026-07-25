@@ -203,6 +203,10 @@ document.addEventListener('DOMContentLoaded', () => {
         errorCorrectionLevel: eccLevel
       }
     });
+
+    // Clear the container and re-append to force a redraw
+    previewContainer.innerHTML = "";
+    qrCode.append(previewContainer);
   }
 
   // --- Form Controls Listeners ---
