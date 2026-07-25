@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qreative QR - Stylized QR Code Designer</title>
+  <meta name="description" content="Design beautiful, custom QR codes with rounded dots, gradient colors, and custom centered logo overlays—while ensuring 100% scan reliability.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="dark-theme">
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-logo">
+        <div class="logo-icon-wrapper">
+          <i data-lucide="qr-code" class="logo-icon"></i>
+        </div>
+        <div>
+          <h1>Qreative QR</h1>
+          <p class="subtitle">Personalized QR code designer & generator</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Dashboard Theme">
+          <i data-lucide="sun" class="sun-icon"></i>
+          <i data-lucide="moon" class="moon-icon"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="app-main">
+      <!-- Left Panel: Controls -->
+      <section class="panel panel-controls">
+        <!-- Content Card -->
+        <div class="card content-card">
+          <div class="card-header">
+            <i data-lucide="link"></i>
+            <h2>QR Code Content</h2>
+          </div>
+          <div class="input-group">
+            <label for="qr-text">URL or Text Content *</label>
+            <input type="text" id="qr-text" value="https://ritabanm.github.io/texit-pdf/" placeholder="e.g. https://domain.com/app">
+          </div>
+        </div>
+
+        <!-- Dot & Corner Styling Card -->
+        <div class="card design-card">
+          <div class="card-header">
+            <i data-lucide="palette"></i>
+            <h2>Matrix & Corners Shape</h2>
+          </div>
+          <div class="controls-grid">
+            <div class="input-group">
+              <label for="dot-style">Dot Pattern (Body):</label>
+              <select id="dot-style" class="custom-select">
+                <option value="square">Square (Classic)</option>
+                <option value="rounded" selected>Rounded (Smooth)</option>
+                <option value="dots">Dots (Circles)</option>
+                <option value="classy">Classy (Retro)</option>
+                <option value="classy-rounded">Classy Rounded</option>
+                <option value="extra-rounded">Extra Rounded</option>
+              </select>
+            </div>
+
+            <div class="input-group">
+              <label for="corner-square-style">Corner Square Style (Outer Frame):</label>
+              <select id="corner-square-style" class="custom-select">
+                <option value="square">Square</option>
+                <option value="dot">Dot (Circular)</option>
+                <option value="extra-rounded" selected>Extra Rounded</option>
+                <option value="out-rounded">Out Rounded</option>
+              </select>
+            </div>
+
+            <div class="input-group">
+              <label for="corner-dot-style">Corner Dot Style (Inner Eye):</label>
+              <select id="corner-dot-style" class="custom-select">
+                <option value="square">Square</option>
+                <option value="dot" selected>Dot (Circular)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Colors Card -->
+        <div class="card colors-card">
+          <div class="card-header">
+            <i data-lucide="paint-brush"></i>
+            <h2>Colors & Gradients</h2>
+          </div>
+          <div class="controls-grid">
+            <!-- Background Color -->
+            <div class="color-picker-row">
+              <label for="bg-color">Background Color:</label>
+              <div class="color-picker-wrapper">
+                <input type="color" id="bg-color" value="#ffffff">
+                <span id="bg-color-hex" class="hex-label">#ffffff</span>
+              </div>
+            </div>
+
+            <!-- Foreground Type (Solid / Gradient) -->
+            <div class="input-group">
+              <label for="fg-type">Foreground Type:</label>
+              <select id="fg-type" class="custom-select">
+                <option value="solid">Solid Color</option>
+                <option value="gradient" selected>Gradient Color</option>
+              </select>
+            </div>
+
+            <!-- Foreground Color 1 -->
+            <div class="color-picker-row">
+              <label id="fg-color-1-label" for="fg-color-1">Gradient Start Color:</label>
+              <div class="color-picker-wrapper">
+                <input type="color" id="fg-color-1" value="#6366f1">
+                <span id="fg-color-1-hex" class="hex-label">#6366f1</span>
+              </div>
+            </div>
+
+            <!-- Foreground Color 2 (Visible when gradient is active) -->
+            <div id="fg-color-2-row" class="color-picker-row">
+              <label for="fg-color-2">Gradient End Color:</label>
+              <div class="color-picker-wrapper">
+                <input type="color" id="fg-color-2" value="#ec4899">
+                <span id="fg-color-2-hex" class="hex-label">#ec4899</span>
+              </div>
+            </div>
+
+            <!-- Gradient Direction -->
+            <div id="gradient-type-group" class="input-group">
+              <label for="gradient-type">Gradient Direction:</label>
+              <select id="gradient-type" class="custom-select">
+                <option value="linear" selected>Linear (Diagonal)</option>
+                <option value="radial">Radial (Circular)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Logo Overlay Card -->
+        <div class="card logo-card">
+          <div class="card-header">
+            <i data-lucide="image"></i>
+            <h2>Logo Overlay</h2>
+          </div>
+          <div class="controls-grid">
+            <div class="input-group">
+              <label for="logo-file">Upload Logo Image (PNG / JPG):</label>
+              <div class="file-upload-wrapper">
+                <input type="file" id="logo-file" accept="image/*" class="hidden-file-input">
+                <button type="button" id="logo-browse-btn" class="btn btn-secondary btn-sm">
+                  <i data-lucide="upload"></i> Choose File
+                </button>
+                <span id="file-name" class="file-name-label">No file selected</span>
+                <button type="button" id="logo-clear-btn" class="btn-clear hidden" title="Remove Logo">
+                  <i data-lucide="x"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label for="logo-size">
+                <span>Logo Size Scale:</span>
+                <span id="logo-size-value" class="badge">15%</span>
+              </label>
+              <input type="range" id="logo-size" min="10" max="25" value="15" step="1">
+            </div>
+
+            <div class="checkbox-group">
+              <input type="checkbox" id="logo-bg-clear" checked>
+              <label for="logo-bg-clear">Clear background dots behind logo</label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Panel: Live Preview & Export -->
+      <section class="panel panel-preview">
+        <div class="preview-header">
+          <span>QR Design Live Preview</span>
+          <span class="reliability-badge" id="reliability-badge">
+            <i data-lucide="check"></i> Scan Reliable
+          </span>
+        </div>
+
+        <div class="preview-card">
+          <div id="qr-preview-container">
+            <!-- QR Styling Canvas will render here dynamically -->
+          </div>
+        </div>
+
+        <!-- Export Download Actions -->
+        <div class="card export-card">
+          <div class="card-header">
+            <i data-lucide="download"></i>
+            <h2>Export QR Code</h2>
+          </div>
+          
+          <div class="export-grid">
+            <button id="download-png" class="btn btn-primary">
+              <i data-lucide="image"></i> Download high-res PNG
+            </button>
+            <button id="download-svg" class="btn btn-secondary">
+              <i data-lucide="file-code"></i> Download vector SVG
+            </button>
+          </div>
+
+          <!-- Scanner Reliability Details Checklist -->
+          <div class="reliability-checklist">
+            <h3>🛡️ Reliability Diagnostics</h3>
+            <ul>
+              <li>
+                <i data-lucide="shield-check" class="check-icon"></i>
+                <span>Error Correction: <strong id="ecc-level">Level M (15%)</strong></span>
+              </li>
+              <li>
+                <i data-lucide="check-circle" class="check-icon"></i>
+                <span>High contrast color configurations applied</span>
+              </li>
+              <li id="reliability-logo-tip" class="hidden">
+                <i data-lucide="alert-triangle" class="warn-icon"></i>
+                <span>Logo size exceeds 20%—High Error Correction (Level H - 30%) automatically enabled.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Toast Notifications Container -->
+    <div id="toast-container" class="toast-container"></div>
+  </div>
+
+  <!-- QR Code Styling Library CDN -->
+  <script src="https://unpkg.com/qr-code-styling@1.5.0/lib/qr-code-styling.js"></script>
+  
+  <script src="app.js"></script>
+</body>
+</html>
