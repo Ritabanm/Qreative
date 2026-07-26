@@ -62,3 +62,10 @@ Open `index.html` in your browser to run 100% client-side. No databases, account
 > # OR
 > python3 -m http.server 8000
 > ```
+>
+> 
+*   ## 💖 Support the Project
+
+Qreative QR is built and maintained as a completely free, open-source tool. If it saves you time, helps your business, or you just want to support the project, feel free to buy me a coffee!
+
+☕ **[Buy Me A Coffee](https://buymeacoffee.com/ritabanm)**
